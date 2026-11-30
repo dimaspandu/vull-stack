@@ -12,7 +12,12 @@
 - Story detail 404 now renders `EmptyState` ("Story not found") instead of `ErrorState`; only true server errors render `ErrorState`.
 - Extracted `formatPublishedAt` helper in both `services/stories/api` and `services/stories/web` usecases.
 - `StoryLayout` now wraps detail/error/empty states with `story-detail-page__container` + back navigation for consistent presentation.
+- `StoryLayout` accepts `children` as a prop instead of a second function argument, per the dompp update.
 - `repository.getStory` now carries the HTTP status on error so the client can distinguish 404 from 500.
+
+### Fixed
+- Empty state and error state UI redesigned with the `story-alert` pattern (icon, title, description, action link) for consistency with the stories list.
+- All client-facing empty/error state text switched to English.
 
 ## [1.0.0] - 2026-11-24
 

@@ -50,7 +50,7 @@ function StoryListItem({
   );
 }
 
-function StoryLayout({ navigate }, children) {
+function StoryLayout({ navigate, children }) {
   return (
     <div class="story-detail-page__container">
       <nav

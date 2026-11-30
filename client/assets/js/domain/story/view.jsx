@@ -1,4 +1,4 @@
-function StoryLayout({ back }, children) {
+function StoryLayout({ back, children }) {
   return (
     <div class="story-detail-page__container">
       <nav

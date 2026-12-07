@@ -9,7 +9,7 @@ const _CACHE = {
   viewModel: null,
 };
 
-export default async function listController(ctx) {
+export default async function listComposer(ctx) {
   // The list has one title and one description, so they are the same on every
   // load and can be set before the cached and fresh paths split.
   setPageMeta(

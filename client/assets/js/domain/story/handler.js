@@ -1,5 +1,5 @@
 export default async function showHandler(ctx) {
-  return import("./controller.js")
-    .then(({ default: showController }) =>
-      showController(ctx));
+  return import("./composer.js")
+    .then(({ default: showComposer }) =>
+      showComposer(ctx));
 }

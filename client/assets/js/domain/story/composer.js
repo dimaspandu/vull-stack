@@ -28,7 +28,7 @@ function syncPageMeta(viewModel) {
   );
 }
 
-export default async function showController(ctx) {
+export default async function showComposer(ctx) {
   const isServerRendered = ctx.firstArrive && ctx.isInitialRoute;
 
   // Back/forward or a self navigation to the same route: reuse the cached

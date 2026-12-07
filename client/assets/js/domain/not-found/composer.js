@@ -3,7 +3,7 @@ import createNotFoundView from "./view.jsx";
 import { mountOutlet } from "../../utils/mount.js";
 import { setPageMeta } from "../../utils/meta.js";
 
-export default function notFoundController() {
+export default function notFoundComposer() {
   const view = createNotFoundView(history.navigatePush);
 
   setPageMeta("404 — Page not found", "404 — Page not found");

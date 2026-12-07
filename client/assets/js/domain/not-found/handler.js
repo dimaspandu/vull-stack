@@ -1,5 +1,5 @@
 export default function notFoundHandler(ctx) {
-  return import("./controller.js")
-    .then(({ default: notFoundController }) =>
-      notFoundController(ctx));
+  return import("./composer.js")
+    .then(({ default: notFoundComposer }) =>
+      notFoundComposer(ctx));
 }

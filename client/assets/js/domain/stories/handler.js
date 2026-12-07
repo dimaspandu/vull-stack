@@ -1,5 +1,5 @@
 export default async function listHandler(ctx) {
-  return import("./controller.js")
-    .then(({ default: listController }) =>
-      listController(ctx));
+  return import("./composer.js")
+    .then(({ default: listComposer }) =>
+      listComposer(ctx));
 }

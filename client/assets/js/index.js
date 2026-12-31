@@ -1,7 +1,7 @@
 import "./libs/historypp/src/1.0.7/index.js";
 import "./libs/dompp/src/index.js";
 
-import { withLoading } from "./components/loading/controller.js";
+import { withLoading } from "./middleware/withLoading.js";
 
 import listHandler from "./domain/stories/handler.js";
 import showHandler from "./domain/story/handler.js";

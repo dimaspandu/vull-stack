@@ -171,6 +171,25 @@ client/assets/js/libs/        dompp, historypp (submodules)
 
 Requirements: Go 1.25+ and a reachable MySQL server.
 
+`historypp` and `dompp` are git submodules. Initialize them on first clone:
+
+```bash
+git submodule init
+git submodule update
+```
+
+Or do both in one command:
+
+```bash
+git submodule update --init --recursive
+```
+
+To check for remote submodule changes later:
+
+```bash
+git submodule update --remote --recursive
+```
+
 ```bash
 cp .env.example .env
 ```

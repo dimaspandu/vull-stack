@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2] - 2026-12-31
+
+### Fixed
+- README mermaid diagram encoding: replaced mojibake arrows with unicode arrow so architecture diagrams render correctly.
+
+
 ## [1.0.1] - 2026-11-28
 
 ### Added

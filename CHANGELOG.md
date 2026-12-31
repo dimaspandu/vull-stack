@@ -5,6 +5,11 @@
 ### Fixed
 - README mermaid diagram encoding: replaced mojibake arrows with unicode arrow so architecture diagrams render correctly.
 
+### Changed
+- `client/assets/js/components/loading/controller.js`: moved route loading middleware (`withLoading`, `showLoading`, `hideLoading`) into `client/assets/js/middleware/withLoading.js`; `components/loading/` now holds only reusable `view.jsx` + `viewModel.js`.
+- README architecture / MVVM diagrams and project structure: renamed `controller` to `composer` to match the domain folder layout (`handler → composer → viewModel → view`); added `client/assets/js/middleware/` entry.
+- README Getting started: documented `git submodule init`, `git submodule update --init --recursive`, and `git submodule update --remote --recursive` for the `historypp` and `dompp` submodules.
+
 
 ## [1.0.1] - 2026-11-28
 

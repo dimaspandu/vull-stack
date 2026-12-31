@@ -17,8 +17,8 @@ artifact; `.jsx` files are compiled on demand while the assets are served.
 - **JSX without a build step.** `internal/jsxtranspiler` compiles `.jsx` on the
   fly when the asset is requested and serves it as plain JavaScript.
 - **MVVM per domain.** Each route owns a
-  `handler → controller → viewModel → view` chain plus a `repository` for data
-  access. The controller only decides what to render; mounting into `#outlet`
+  `handler → composer → viewModel → view` chain plus a `repository` for data
+  access. The composer only decides what to render; mounting into `#outlet`
   (hydrate vs replace) is handled by `utils/mount.js`.
 - **Scroll to top on navigation.** Every client-side route change resets the
   window scroll to `y = 0`.
@@ -67,7 +67,7 @@ flowchart TB
     subgraph Client SPA
         Client --> HP[historypp router]
         HP --> H[domain handler.js]
-        H --> C[domain controller.js]
+        H --> C[domain composer.js]
         C --> VM[domain viewModel.js]
         C --> R[domain repository.js]
         VM --> V[domain view.jsx]
@@ -89,7 +89,7 @@ same `handler → usecase → repository` shape.
 
 ```mermaid
 flowchart LR
-    H[handler.js] -->|"import() lazy"| C[controller.js]
+    H[handler.js] -->|"import() lazy"| C[composer.js]
     C -->|builds| VM[viewModel.js]
     C -->|mounts via mountOutlet| V[view.jsx]
     C -->|data| R[repository.js]
@@ -99,7 +99,7 @@ flowchart LR
 ```
 
 Each domain folder (`stories`, `story`, `not-found`) holds its own `handler`,
-`controller`, `repository`, `viewModel`, and `view` so nothing leaks across
+`composer`, `repository`, `viewModel`, and `view` so nothing leaks across
 routes.
 
 ### Sequence: first load vs client navigation
@@ -111,7 +111,7 @@ sequenceDiagram
     participant S as Server (main.go)
     participant JS as index.js
     participant HP as historypp
-    participant C as controller
+    participant C as composer
     participant VM as viewModel
     participant R as repository
     participant API as api stories
@@ -159,9 +159,10 @@ client/[slug].html            detail template (SSR)
 client/404.html               not found template (SSR)
 client/500.html               server error template (SSR)
 client/assets/js/index.js     router bootstrap
-client/assets/js/domain/      one folder per route: handler, controller,
+client/assets/js/domain/      one folder per route: handler, composer,
                               repository, viewModel, view
 client/assets/js/components/  reusable UI (loading indicator)
+client/assets/js/middleware/  route middleware (withLoading transition indicator)
 client/assets/js/utils/       shared helpers (meta, paths, mount)
 client/assets/css/            styles
 client/assets/js/libs/        dompp, historypp (submodules)
@@ -261,15 +262,15 @@ block instead of calling the API, so the first paint costs no extra request. The
 **Mounting.** `#outlet` is the view container and is replaced on client-side
 navigation. `#portal` lives outside it, so the loading indicator survives a route
 change. Mounting (hydrate vs replace) is centralized in `utils/mount.js` so no
-controller repeats the `if/else`.
+composer repeats the `if/else`.
 
 **View state.** `viewModel` is the only mutable state; `view.jsx` subscribes
 through `addListener` and each `document.createComponent` slice re-renders on its
 own notification.
 
 **Metadata.** `utils/meta.js` exposes `setPageMeta(title, description)`. Each
-controller calls it so a client-side navigation cannot leave the previous page's
-title or description behind; the story controller derives both from
+composer calls it so a client-side navigation cannot leave the previous page's
+title or description behind; the story composer derives both from
 `viewModel.story`.
 
 **Loading.** `components/loading` owns a singleton viewModel rendered into
